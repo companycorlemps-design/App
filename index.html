@@ -162,6 +162,13 @@
       border-radius: 999px;
     }
   </style>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#b91c1c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CCL POS" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 </head>
 <body>
   <div class="app-shell">
@@ -1463,5 +1470,16 @@
     updateMenuStats();
     resumeSession();
   </script>
+<button id="installBtn" style="display:none;position:fixed;right:14px;bottom:14px;z-index:99999;background:#b91c1c;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:700 14px 'Plus Jakarta Sans',sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3)">📲 Enstale app la</button>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+let _dp = null;
+const _ib = document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); _dp = e; _ib.style.display = 'block'; });
+_ib.addEventListener('click', async () => { if (!_dp) return; _dp.prompt(); await _dp.userChoice; _dp = null; _ib.style.display = 'none'; });
+window.addEventListener('appinstalled', () => { _ib.style.display = 'none'; });
+</script>
 </body>
 </html>
